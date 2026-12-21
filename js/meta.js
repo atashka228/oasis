@@ -85,6 +85,6 @@ const Speedrun = {
 // Строка про медаль на экране итогов: какая получена или сколько нужно до бронзы.
 function medalLine(id, t, y) {
   const k = medalOf(id, t), m = MEDALS[id];
-  if (k >= 0) text('Медаль: ● ' + MEDAL_NAMES[k] + (k > 0 ? '  (до ' + MEDAL_NAMES[k - 1].toLowerCase() + 'а: ' + fmtTime(m[k - 1]) + ')' : ''), 60, y, { size: 5.5, color: MEDAL_COLORS[k] });
+  if (k >= 0) text('Медаль: ● ' + MEDAL_NAMES[k] + (k > 0 ? '  (до ' + ['золота', 'серебра'][k - 1] + ': ' + fmtTime(m[k - 1]) + ')' : ''), 60, y, { size: 5.5, color: MEDAL_COLORS[k] });
   else text('Медали нет · бронза — быстрее ' + fmtTime(m[2]), 60, y, { size: 5.5, color: '#8a84a0' });
 }

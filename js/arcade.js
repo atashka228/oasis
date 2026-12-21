@@ -18,7 +18,8 @@ const Arcade = {
     const out = [], fall = sp => (ARC.PAD_Y - ARC.Y) / sp;
     let t = 0, prev = null;
     for (let i = 0; i < ARC.STARS; i++) {
-      const k = i / ARC.STARS, sp = 45 + k * 55, gap = 1.15 - k * 0.4;
+      // сложность снижена (−20%, потом ещё −10%): падение 45..100 → 32..72, вирусы 45% → 32%
+      const k = i / ARC.STARS, sp = 32.4 + k * 39.6, gap = 1.15 - k * 0.4;
       t += gap;
       const arrive = t + fall(sp);
       let x;
@@ -28,7 +29,7 @@ const Arcade = {
         x = clamp(prev.x + (r() * 2 - 1) * reach, 12, ARC.W - 12);
       }
       const star = { kind: 'star', x, spawn: t, sp, arrive };
-      if (prev && r() < 0.45) {
+      if (prev && r() < 0.32) {
         // вирус падает между двумя звёздами, но вне коридора, по которому едет корзинка
         const lo = Math.min(prev.x, x) - 30, hi = Math.max(prev.x, x) + 30, opts = [];
         if (lo > 12) opts.push(12 + r() * (lo - 12));

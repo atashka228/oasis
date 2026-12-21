@@ -86,7 +86,8 @@ const FRAG_BY_ID = Object.fromEntries(FRAGMENTS.map(f => [f.id, f]));
 
 const fragCount = () => FRAGMENTS.filter(f => Save.data.frags[f.id]).length;
 const fragPercent = () => Math.round(fragCount() / FRAGMENTS.length * 100);
-const keyCount = () => Object.values(Save.data.keys).filter(Boolean).length;
+// во время забега ключи временно сброшены, но очки за ранее добытые не пропадают
+const keyCount = () => { const d = Save.data, b = d.run ? d.run.bak.keys : {}; return Object.keys(d.keys).filter(k => d.keys[k] || b[k]).length; };
 function totalScore() {
   let s = 0;
   for (const c of CHALLENGES) if (Save.data.best[c.id]) s += Save.data.best[c.id].score;

@@ -94,7 +94,7 @@ const Archive = {
     for (const q of ppl) drawChar(q.x, q.y, q.dir, q.frame, q.pal);
   },
   ui() {
-    text('АРХИВ ВЕКСЛЕРА', 160, 1, { size: 5, align: 'center', color: '#c9b8ff' });
+    text('АРХИВ ЛЭНГФОРДА', 160, 1, { size: 5, align: 'center', color: '#c9b8ff' });
     text('◆ ' + fragCount() + '/' + FRAGMENTS.length, 316, 1, { size: 5, align: 'right', color: '#c9b8ff' });
     this.terms.forEach(tm => text(String(tm.f.year), tm.x, 26, { size: 4, align: 'center', color: '#8a84a0' }));
     if (this.near) {

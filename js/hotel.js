@@ -292,9 +292,10 @@ const Hotel = {
       const dx = p.x - s.x, dy = p.y - 6 - s.y, d = Math.hypot(dx, dy);
       const home = Math.hypot(s.x - s.hx, s.y - s.hy);
       let tx, ty, sp;
-      s.chase = d < 80 && home < 170;
-      if (s.chase) { tx = p.x; ty = p.y - 6; sp = this.running ? 50 : 32; }
-      else { s.ph += dt * 0.7; tx = s.hx + Math.cos(s.ph) * 24; ty = s.hy + Math.sin(s.ph * 1.3) * 16; sp = 22; }
+      // тени ослаблены: радиус обнаружения 80→68, скорость погони 32/50→21/33
+      s.chase = d < 68 && home < 170;
+      if (s.chase) { tx = p.x; ty = p.y - 6; sp = this.running ? 33 : 21; }
+      else { s.ph += dt * 0.7; tx = s.hx + Math.cos(s.ph) * 24; ty = s.hy + Math.sin(s.ph * 1.3) * 16; sp = 18; }
       const vx = tx - s.x, vy = ty - s.y, vd = Math.hypot(vx, vy) || 1, step = Math.min(vd, sp * dt);
       s.x += vx / vd * step; s.y += vy / vd * step; // тени проходят сквозь стены
       if (d < 9) { this.scare(); return; }
